@@ -33,24 +33,30 @@
   background: white;
 }
 * { box-sizing: border-box; }
-body, h1, h2, h3, h4, p { margin: 0; }
+body, h1, h2, h3, p { margin: 0; }
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 ::selection { background: #d9e7f1; }
 .wrap { width: min(77.5rem, 91%); margin-inline: auto; }
 a { color: var(--link); text-decoration: none; }
 a:hover { color: #102f4b; text-decoration: underline; text-underline-offset: .21em; }
 :focus-visible { outline: 2px solid #4177a8; outline-offset: 4px; }
 .masthead { border-bottom: 1px solid var(--line); }
-.bar, nav, .contact, .contact > *, .profile h1, h2 { display: flex; align-items: center; }
+.bar, nav, .contact, .contact > *, h1 { display: flex; align-items: center; }
 .bar { justify-content: space-between; min-height: 4.65rem; gap: 1rem; flex-wrap: wrap; }
 .site-name { color: var(--navy); font-size: 1.4rem; letter-spacing: -.025em; }
 .site-name:hover { text-decoration: none; }
 nav { gap: 2.35rem; font: 500 1rem/1.5 var(--sans); }
 nav a { color: #303b45; padding: .65rem 0; border-bottom: 2px solid transparent; }
-nav a:hover, body:not(:has(#research:target)) nav .home,
-body:has(#research:target) nav .research {
+nav a:hover, nav a[aria-current="page"] {
   text-decoration: none;
   color: var(--navy);
   border-color: var(--navy);
+}
+#home main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 .profile {
   display: grid;
@@ -67,7 +73,7 @@ body:has(#research:target) nav .research {
   object-position: center 18%;
   border-radius: 3px;
 }
-h1, h2, h3 { font-weight: normal; color: var(--navy); }
+h1, h2 { font-weight: normal; color: var(--navy); }
 .profile h1 {
   gap: .45em;
   font: 400 clamp(1.375rem, 2.353vw, 2rem)/1.22 "Vollkorn Name", Georgia, serif;
@@ -110,22 +116,22 @@ h1, h2, h3 { font-weight: normal; color: var(--navy); }
   stroke-width: 1.45;
   margin-right: .48rem;
 }
-#research { scroll-margin-top: 1.65rem; }
-h2 {
+#research { padding-block: clamp(2rem, 3vw, 3rem) 1.6rem; }
+#research-title {
   gap: 1.55rem;
   font-size: 2.45rem;
   letter-spacing: -.025em;
   line-height: 1.25;
 }
-h2::after { content: ""; height: 1px; background: #bccbd8; flex: 1; }
+#research-title::after { content: ""; height: 1px; background: #bccbd8; flex: 1; }
 .group {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
   padding-block: 2.1rem;
 }
 .group + .group, article + article, footer { border-top: 1px solid var(--line); }
-h3 { font-size: 1.44rem; line-height: 1.35; letter-spacing: -.015em; }
-h4 {
+h2 { font-size: 1.44rem; line-height: 1.35; letter-spacing: -.015em; }
+article h3 {
   color: #1c2d3d;
   font-weight: 400;
   font-size: clamp(1.15rem, 1.43vw, 1.215rem);
@@ -148,7 +154,7 @@ article { font-size: 1.075rem; color: var(--quiet); }
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
-footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; padding-block: 2rem; margin-top: 1.6rem; }
+footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; padding-block: 2rem; margin-top: auto; }
 @media (max-width: 68rem) {
   .profile { gap: 5%; }
   .bio { font-size: 1.1rem; }
@@ -160,7 +166,7 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
   .profile h1 { margin-bottom: .9rem; }
   .portrait { aspect-ratio: 2 / 3; }
   .group { grid-template-columns: minmax(0,1fr); gap: 1rem; padding-block: 1.65rem; }
-  h3 { font-style: italic; }
+  h2 { font-style: italic; }
 }
 @media (max-width: 46rem) {
   .wrap { width: min(90%, 39rem); }
@@ -173,12 +179,12 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
   .bio { font-size: 1.075rem; line-height: 1.55; }
   .contact { gap: .55rem 1.35rem; margin-top: 1.35rem; font-size: 1.05rem; }
   .contact > * { min-height: 1.85rem; }
-  h2 { font-size: 2rem; gap: 1.1rem; }
-  h3 { font-size: 1.35rem; }
-  h4 { font-size: 1.15rem; }
+  #research-title { font-size: 2rem; gap: 1.1rem; }
+  h2 { font-size: 1.35rem; }
+  article h3 { font-size: 1.15rem; }
   .working-paper time { font-size: 1rem; }
   article { font-size: 1.025rem; }
-  footer { margin-top: 1rem; }
+  #research { padding-bottom: 1rem; }
 }
 @media (max-width: 23rem) {
   .bar { gap: .4rem; }

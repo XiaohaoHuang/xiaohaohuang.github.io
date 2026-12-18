@@ -6,6 +6,17 @@
   <title>Xiaohao Huang | 黄潇豪</title>
   <meta name="description" content="Xiaohao Huang (黄潇豪), Postdoctoral Fellow at the School of Economics, Fudan University. Research in applied microeconomics and development economics, with a focus on e-commerce in China.">
   <link rel="canonical" href="https://xiaohaohuang.github.io/">
+  <script>
+    // Keep links to the research section of the former single-page site working.
+    function redirectResearchLink() {
+      const hash = location.hash;
+      if (['#research', '#research-title', '#publications', '#working'].includes(hash)) {
+        location.replace('research/' + location.search + (hash === '#research' ? '' : hash));
+      }
+    }
+    redirectResearchLink();
+    window.addEventListener('hashchange', redirectResearchLink);
+  </script>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -29,10 +40,10 @@
 <body id="home">
   <header class="masthead">
     <div class="wrap bar">
-      <a class="site-name" href="#home">Xiaohao Huang</a>
+      <a class="site-name" href="./">Xiaohao Huang</a>
       <nav aria-label="Main">
-        <a href="#home" class="home">Home</a>
-        <a href="#research" class="research">Research</a>
+        <a href="./" aria-current="page">Home</a>
+        <a href="research/">Research</a>
         <a href="assets/CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
       </nav>
     </div>
@@ -54,37 +65,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="1.7"/><path d="m3 6 9 7 9-7"/></svg>xiaohaohuangxh@gmail.com</a>
         </div>
       </div>
-    </section>
-
-    <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research</h2>
-      <section class="group" aria-labelledby="publications">
-        <h3 id="publications">Publications</h3>
-        <div>
-          <article>
-            <h4><a href="https://doi.org/10.1016/j.chieco.2026.102676">Early-Life Adversity and <span class="term">E-Commerce</span> Adoption in Old Age: <span class="subtitle">Evidence from China’s Great Famine</span></a></h4>
-            <p>with <a href="https://lixintang.weebly.com/">Lixin Tang</a></p>
-            <p class="journal"><cite>China Economic Review</cite>, <span>2026, 97, 102676.</span></p>
-          </article>
-        </div>
-      </section>
-      <section class="group" aria-labelledby="working">
-        <h3 id="working">Working Papers</h3>
-        <div>
-          <article class="working-paper">
-            <h4><span class="term">E-Commerce</span> Expansion and Manufacturing Markups: <span class="subtitle">Evidence from Chinese Industries</span>&nbsp;<time datetime="2026-12">(2026-12)</time></h4>
-            <p>with <a href="https://sites.google.com/view/weilichen-econ/home">Weili Chen</a>, <a href="https://fanhaichao.weebly.com/">Haichao Fan</a>, and <a href="https://lixintang.weebly.com/">Lixin Tang</a></p>
-          </article>
-          <article class="working-paper">
-            <h4>When the Cranes Slow: Housing Deceleration and Crime in China&nbsp;<time datetime="2026-12">(2026-12)</time></h4>
-            <p>with Wen Liu and <a href="https://sites.google.com/view/boshiyu">Shiyu Bo</a></p>
-          </article>
-          <article class="working-paper">
-            <h4>Education and <span class="term">E-Commerce</span> Adoption: <span class="subtitle">Evidence from China’s Compulsory Schooling Law</span>&nbsp;<time datetime="2026-12">(2026-12)</time></h4>
-            <p>with <a href="https://lixintang.weebly.com/">Lixin Tang</a></p>
-          </article>
-        </div>
-      </section>
     </section>
   </main>
   <footer class="wrap">© 2026 Xiaohao Huang</footer>
