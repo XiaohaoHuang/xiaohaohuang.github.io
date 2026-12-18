@@ -1,12 +1,22 @@
+/* Use lining figures for digits without replacing the surrounding text face. */
+@font-face {
+  font-family: "Lining Digits";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"),
+       local("Liberation Serif"), local("Noto Serif"), local("Roboto");
+  unicode-range: U+0030-0039;
+  size-adjust: 105%;
+}
 :root {
   --navy: #163b61;
   --link: #215887;
   --ink: #252d36;
   --line: #d5dee6;
   --quiet: #4a5968;
-  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
-  --sans: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --figures: "Times New Roman", "Liberation Serif", "Noto Serif", serif;
+  --serif: "Lining Digits", Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --sans: "Lining Digits", "Helvetica Neue", Arial, "PingFang SC", sans-serif;
   font: 100%/1.6 var(--serif);
+  font-variant-numeric: lining-nums;
   color: var(--ink);
   background: white;
 }
@@ -106,7 +116,7 @@ h2::after { content: ""; height: 1px; background: #bccbd8; flex: 1; }
 h3 { font-size: 1.44rem; line-height: 1.35; letter-spacing: -.015em; }
 h4 {
   color: #1c2d3d;
-  font-size: clamp(1.2rem, 1.53vw, 1.265rem);
+  font-size: clamp(1.15rem, 1.43vw, 1.215rem);
   letter-spacing: -.012em;
   line-height: 1.43;
   text-wrap: balance;
@@ -114,10 +124,15 @@ h4 {
 }
 article + article { padding-top: 1.8rem; margin-top: 1.8rem; }
 article { font-size: 1.075rem; color: var(--quiet); }
+.working-paper time {
+  margin-left: .12em;
+  color: #526373;
+  font: normal 1.05rem/1.4 var(--figures);
+  letter-spacing: normal;
+}
 .journal { color: var(--ink); margin-top: .22rem; }
-.journal span {
-  font-family: "Times New Roman", "Liberation Serif", serif;
-  font-size: 1.055em;
+.journal span { font: 1.055em/1.6 var(--figures); }
+.working-paper time, .journal span {
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
@@ -172,6 +187,7 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
   h2 { font-size: 2rem; gap: 1.1rem; }
   h3 { font-size: 1.35rem; }
   h4 { font-size: 1.15rem; }
+  .working-paper time { font-size: 1rem; }
   article { font-size: 1.025rem; }
   footer { margin-top: 1rem; }
 }
