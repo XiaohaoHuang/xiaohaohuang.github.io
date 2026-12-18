@@ -1,3 +1,15 @@
+/* The local font subsets cover the two names in the profile heading. */
+@font-face {
+  font-family: "Vollkorn Name";
+  src: url("assets/fonts/vollkorn-name.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ChillKai Name";
+  src: url("assets/fonts/chillkai-name.woff2") format("woff2");
+  unicode-range: U+6F47, U+8C6A, U+9EC4;
+  font-display: swap;
+}
 /* Use lining figures for digits without replacing the surrounding text face. */
 @font-face {
   font-family: "Lining Digits";
@@ -57,17 +69,16 @@ body:has(#research:target) nav .research {
 }
 h1, h2, h3 { font-weight: normal; color: var(--navy); }
 .profile h1 {
-  gap: .4em;
-  line-height: 1.14;
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  letter-spacing: -.035em;
+  gap: .45em;
+  font: 400 clamp(1.375rem, 2.353vw, 2rem)/1.22 "Vollkorn Name", Georgia, serif;
+  font-synthesis: none;
   margin-bottom: 1.35rem;
 }
-h1 span {
-  font: 500 .65em/1 "Songti SC", SimSun, "Noto Serif CJK SC", serif;
-  letter-spacing: .045em;
+.profile h1 span {
+  font: 400 1em/1.04 "ChillKai Name", "Kaiti SC", KaiTi, "PingFang SC", serif;
+  letter-spacing: .024em;
   border-left: 1px solid #9cafc0;
-  padding-left: .6em;
+  padding-left: .45em;
   white-space: nowrap;
 }
 .bio { font-size: 1.15rem; line-height: 1.68; }
@@ -145,7 +156,7 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
 }
 @media (max-width: 55rem) {
   .profile { grid-template-columns: 32% minmax(0,1fr); gap: 4.5%; align-items: start; }
-  .profile h1 { font-size: 2.2rem; margin-bottom: .9rem; }
+  .profile h1 { margin-bottom: .9rem; }
   .portrait { aspect-ratio: 2 / 3; }
   .group { grid-template-columns: minmax(0,1fr); gap: 1rem; padding-block: 1.65rem; }
   h3 { font-style: italic; }
@@ -157,7 +168,7 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
   .site-name { font-size: 1.1rem; }
   .profile { display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem 0 2.5rem; }
   .portrait { align-self: center; width: min(48%, 11.75rem); aspect-ratio: 4 / 5; }
-  .profile h1 { font-size: clamp(1.55rem, 8vw, 2.55rem); justify-content: center; margin-bottom: 1.35rem; }
+  .profile h1 { font-size: clamp(1.1875rem, 5.714vw, 1.5rem); justify-content: center; margin-bottom: 1.35rem; }
   .bio { font-size: 1.075rem; line-height: 1.55; }
   .contact { gap: .55rem 1.35rem; margin-top: 1.35rem; font-size: 1.05rem; }
   .contact > * { min-height: 1.85rem; }
