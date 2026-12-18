@@ -1,211 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Xiaohao Huang (黄潇豪), Postdoctoral Fellow at the School of Economics, Fudan University." />
-    <meta name="author" content="Xiaohao Huang" />
-    <title id="title">Xiaohao Huang</title>
-    <link rel="canonical" href="https://xiaohaohuang.github.io/" />
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "mainEntity": {
-            "@type": "Person",
-            "name": "Xiaohao Huang",
-            "alternateName": "黄潇豪",
-            "url": "https://xiaohaohuang.github.io/",
-            "jobTitle": "Postdoctoral Fellow",
-            "affiliation": {
-                "@type": "Organization",
-                "name": "School of Economics, Fudan University"
-            }
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiaohao Huang</title>
+  <meta name="description" content="Xiaohao Huang (黄潇豪), Postdoctoral Fellow at the School of Economics, Fudan University. Research in applied microeconomics and development economics, with a focus on e-commerce in China.">
+  <link rel="canonical" href="https://xiaohaohuang.github.io/">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Xiaohao Huang",
+      "alternateName": "黄潇豪",
+      "url": "https://xiaohaohuang.github.io/",
+      "jobTitle": "Postdoctoral Fellow",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "School of Economics, Fudan University",
+        "url": "https://econ.fudan.edu.cn/en/"
+      }
     }
-    </script>
-
-    <style>
-    /* 调整 Research 标题和下面内容的间距 */
-    #research-subtitle {
-        margin-bottom: 2rem; 
-    }
-    .top-section::before {
-    display: none !important;
-}
-
-.top-section {
-    background-size: contain !important;
-    background-repeat: no-repeat;
-    background-position: center top;
-}
-</style>
-
-    <!-- Icon -->
-    <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
-
-    <!-- Bootstrap icons-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Google fonts-->
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&amp;display=swap"
-        rel="stylesheet" />
-
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link type="text/css" href="static/css/styles.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-
-    <!-- Bootstrap core JS-->
-    <script type="text/javascript" src="static/js/bootstrap.bundle.min.js"></script>
-
-    <!-- For Compatability -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    
-    <!-- Markdown -->
-    <script type="text/javascript" src="static/js/marked.min.js"></script>
-
-    <!-- Mathematics -->
-    <script>
-        MathJax = {
-            tex: {
-                packages: {},
-                inlineMath: [
-                    ['$', '$'],
-                    ['\\(', '\\)']
-                ],
-                displayMath: [
-                    ['$$', '$$'],
-                    ['\\[', '\\]']
-                ],
-                processEscapes: false,
-                processEnvironments: true,
-                processRefs: true,
-                digits: /^(?:[0-9]+(?:\{,\}[0-9]{3})*(?:\.[0-9]*)?|\.[0-9]+)/,
-                tags: 'all',
-                tagSide: 'right',
-                tagIndent: '0.8em',
-                useLabelIds: true,
-                maxMacros: 10000,
-                maxBuffer: 5 * 1024,
-                formatError: (jax, err) => jax.formatError(err)
-            }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
-    <!-- Core JS-->
-    <script type="text/javascript" src="static/js/scripts.js"></script>
-    <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
-
+  }
+  </script>
 </head>
-
-<script type="text/javascript">
-    // 辅助函数：加载 Markdown 文件到指定元素
-    function loadMarkdown(filePath, elementId) {
-        fetch(filePath)
-            .then(response => {
-                if (!response.ok) throw new Error('Failed to load ' + filePath);
-                return response.text();
-            })
-            .then(text => {
-                document.getElementById(elementId).innerHTML = marked.parse(text);
-            })
-            .catch(err => console.error(err));
-    }
-
-    // 加载 home 和 research 内容
-    document.addEventListener("DOMContentLoaded", function() {
-        // 如果你有 home.md, 路径类似 'contents/home.md'
-        loadMarkdown('contents/home.md', 'home-md');
-
-        // research.md
-        loadMarkdown('contents/research.md', 'research-md');
-    });
-</script>
-
-<body id="page-top">
-    <!-- Navigation-->
-    <nav class="header navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
-        <div class="container px-5">
-            <a id="page-top-title" class="navbar-brand fw-bold" href="#page-top"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                MENU
-                <i class="bi-list"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#page-top">HOME</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-lg-3" href="#research">RESEARCH</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-<!-- Top Section -->
-<section class="top-section" style="background-image: url('static/assets/img/bg4.5.jpg');">
-    <div class="top-section-content">
-        <div class="container px-5">
-            <h2 id="top-section-bg-text" class="text-white display-3 lh-1 font-alt"></h2>
-        </div>
+<body id="home">
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="site-name" href="#home">Xiaohao Huang</a>
+      <nav aria-label="Main">
+        <a href="#home" class="home">Home</a>
+        <a href="#research" class="research">Research</a>
+        <a href="assets/CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
+      </nav>
     </div>
-
-    <!-- Photo（直接放在 top-section 内，不要 container 包） -->
-    <div id="avatar">
-        <img class="shadow" src="static/assets/img/photo.jpg">
-    </div>
-
-</section>
-    
-    
-    <!-- Home -->
-    <section class="bg-gradient-primary-to-secondary-light mt5 md5" id="home">
-        <div class="container px-5">
-            <header>
-                <h2 id="home-subtitle"> </h2>
-            </header>
-            <div class="main-body" id="home-md"></div>
+  </header>
+  <main class="wrap">
+    <section class="profile" aria-labelledby="name">
+      <img class="portrait" src="assets/portrait.webp" alt="Xiaohao Huang" width="1000" height="1500" fetchpriority="high">
+      <div class="bio">
+        <h1 id="name">Xiaohao Huang <span lang="zh-Hans">黄潇豪</span></h1>
+        <p class="welcome">Welcome!</p>
+        <p>I am a Postdoctoral Fellow at the <a href="https://econ.fudan.edu.cn/en/">School of Economics, Fudan University</a>. I received my Ph.D. in Economics from Jinan University’s <a href="https://iesr.jnu.edu.cn/Home/main.htm">Institute for Economic and Social Research (IESR)</a> in 2026.</p>
+        <p>My research interests are in applied microeconomics and development economics. I study the determinants of <span class="term">e-commerce</span> adoption and how <span class="term">e-commerce</span> expansion affects firms and markets in China.</p>
+        <div class="contact">
+          <span class="cv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H5v19h14v-14l-5-5Z M14 3v5h5 M8.5 12h7 M8.5 16h7"/></svg>
+            <a href="assets/CV.pdf" target="_blank" rel="noopener">CV</a>&nbsp;(<a lang="zh-Hans" href="assets/简历.pdf" target="_blank" rel="noopener">简历</a>)
+          </span>
+          <a class="email" href="mailto:xiaohaohuangxh@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="1.7"/><path d="m3 6 9 7 9-7"/></svg>xiaohaohuangxh@gmail.com</a>
         </div>
+      </div>
     </section>
-    <!-- Home -->
 
-<!-- Research -->
-<section class="bg-gradient-primary-to-secondary-gray mt5 md5" id="research">
-    <div class="container px-5">
-        <header>
-            <!-- 去掉图标 -->
-            <h2 id="research-subtitle">RESEARCH</h2>
-        </header>
-        <div class="main-body" id="research-md"></div>
-    </div>
-</section>
-<!-- Research -->
-
-
-    <!-- Footer-->
-    <footer class="bg-bottom text-center py-5">
-        <div class="container px-5">
-            <div class="text-white-50 small">
-                <div id="copyright-text" class="mb-2"></div>
-                <a id="github-link" href="https://github.com/XiaohaoHuang/xiaohaohuang.github.io">Github</a>
-                <span class="mx-1">&middot;</span>
-                <a id="license-link" href="https://github.com/senli1073/senli1073.github.io/blob/main/LICENSE">License</a>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <section class="group" aria-labelledby="publications">
+        <h3 id="publications">Publications</h3>
+        <div>
+          <article>
+            <h4>Early-Life Adversity and <span class="term">E-Commerce</span> Adoption in Old Age: <span class="subtitle">Evidence from China’s Great Famine</span></h4>
+            <p>with <a href="https://lixintang.weebly.com/">Lixin Tang</a></p>
+            <p class="journal"><cite>China Economic Review</cite>, <span>2026, 97, 102676.</span></p>
+            <div class="publication">
+              <a href="https://doi.org/10.1016/j.chieco.2026.102676">Journal Link</a>
+              <details>
+                <summary>Abstract</summary>
+                <p>While China’s e-commerce market is highly developed, low adoption among the elderly has created a significant generational welfare gap. This paper examines the determinants of this gap by investigating the impact of early-life exposure to China’s Great Famine (1959–1961) on e-commerce adoption in old age. Using a difference-in-differences framework, which leverages geographical and cohort variation in famine severity, we find that a one-standard-deviation increase in famine intensity reduces e-commerce adoption by 0.82 percentage points for individuals exposed at ages 3–12 and by 0.76 percentage points for those exposed at ages 13–20. Relative to baseline adoption rates of 1.5% and 0.5%, these effects are economically sizeable. Mechanism analysis suggests that reduced trust is the primary channel, with increased frugality also contributing to lower adoption. We find little evidence that famine-induced changes in health conditions or social networks play a significant role.</p>
+              </details>
             </div>
+          </article>
         </div>
-    </footer>
-
+      </section>
+      <section class="group" aria-labelledby="working">
+        <h3 id="working">Working Papers</h3>
+        <div>
+          <article>
+            <h4><span class="term">E-Commerce</span> Expansion and Manufacturing Markups: <span class="subtitle">Evidence from Chinese Industries</span></h4>
+            <p>with <a href="https://sites.google.com/view/weilichen-econ/home">Weili Chen</a>, <a href="https://fanhaichao.weebly.com/">Haichao Fan</a>, and <a href="https://lixintang.weebly.com/">Lixin Tang</a></p>
+            <details>
+              <summary>Abstract</summary>
+              <p>We examine how e-commerce expansion affects manufacturing markups in China using administrative firm data from 2007 to 2016. We exploit cross-industry variation in e-commerce intensity, instrumenting it with catalog sales intensity by industry in Japan in 1999. A one-standard-deviation increase in e-commerce exposure raises manufacturers’ markups by 4.7%, equivalent to roughly half of the average markup increase over this period. Using city–product-level data, we find evidence of lower retail prices in more exposed industries. Our analysis of firm-level panel data indicates that the markup effect also holds within continuing firms, with larger effects for initially larger manufacturers. Greater e-commerce exposure is associated with higher manufacturer revenue and productivity, wider markup dispersion, and higher manufacturer counts. In a stylized model, lower downstream distribution frictions can raise manufacturers’ markups even as consumer prices fall, while widening markup dispersion and increasing the number of active manufacturers.</p>
+            </details>
+          </article>
+          <article>
+            <h4>When the Cranes Slow: Housing Deceleration and Crime in China</h4>
+            <p>with Wen Liu and <a href="https://sites.google.com/view/boshiyu">Shiyu Bo</a></p>
+            <details>
+              <summary>Abstract</summary>
+              <p>When real-estate-driven expansions slow down, the resulting distribution of economic hardship carries profound consequences for social stability. Combining a 2012–2020 panel of Chinese cities with a universal repository of millions of criminal court adjudications, this paper identifies the causal effect of slower housing-price growth on crime using an instrument that interacts land-supply allocations with cross-city supply elasticities. A one-standard-deviation deceleration in housing-price growth increases the annual change in recorded criminal cases by 0.0343 per thousand residents, equivalent to 10.7 percent of the sample mean crime rate. This response is concentrated in opportunistic property theft and routine assault, accompanied by a systematic reduction in average sentence length per case that confirms the minor, lower-stakes nature of newly induced offenses. Mechanism evidence supports a Beckerian opportunity-cost channel, as property slowdowns contract new firm creation and elevate employment exits among private wage earners, drawing vulnerable individuals into solo, first-time offenses. In contrast, we find no evidence that the crime expansion reflects household housing-wealth losses, consumption cutbacks, or weakened public-security deterrence.</p>
+            </details>
+          </article>
+          <article>
+            <h4>Education and <span class="term">E-Commerce</span> Adoption: <span class="subtitle">Evidence from China’s Compulsory Schooling Law</span></h4>
+            <p>with <a href="https://lixintang.weebly.com/">Lixin Tang</a></p>
+            <details>
+              <summary>Abstract</summary>
+              <p>This paper examines how an expansion of compulsory schooling affects e-commerce adoption. We exploit variation across provinces and birth cohorts in exposure to China’s 1986 Compulsory Schooling Law (CSL). We find that a one-standard-deviation increase in CSL exposure raises the probability of e-commerce adoption by 7.25 percentage points, equivalent to 44.3% of the sample mean. Our analysis suggests that schooling may reduce the costs of acquiring and processing information about online offers. By raising the opportunity cost of visiting stores, schooling may also make the time savings and flexibility of e-commerce more valuable. Although the CSL increased consumers’ purchasing power, we find little evidence that higher overall consumption accounted for the increase in adoption. Individuals with less-educated parents are less likely to adopt e-commerce but experience larger gains in both schooling and adoption from CSL exposure. These findings suggest that expanding access to basic education can narrow disparities in e-commerce participation associated with family background.</p>
+            </details>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap">© 2026 Xiaohao Huang</footer>
 </body>
-
 </html>
