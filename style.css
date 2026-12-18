@@ -127,6 +127,7 @@ h2::after { content: ""; height: 1px; background: #bccbd8; flex: 1; }
 h3 { font-size: 1.44rem; line-height: 1.35; letter-spacing: -.015em; }
 h4 {
   color: #1c2d3d;
+  font-weight: 400;
   font-size: clamp(1.15rem, 1.43vw, 1.215rem);
   letter-spacing: -.012em;
   line-height: 1.43;
