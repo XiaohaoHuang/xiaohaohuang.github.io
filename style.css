@@ -41,16 +41,65 @@ a { color: var(--link); text-decoration: none; }
 a:hover { color: #102f4b; text-decoration: underline; text-underline-offset: .21em; }
 :focus-visible { outline: 2px solid #4177a8; outline-offset: 4px; }
 .masthead { border-bottom: 1px solid var(--line); }
-.bar, nav, .contact, .contact > *, h1 { display: flex; align-items: center; }
+.bar, nav, h1 { display: flex; align-items: center; }
 .bar { justify-content: space-between; min-height: 4.65rem; gap: 1rem; flex-wrap: wrap; }
 .site-name { color: var(--navy); font-size: 1.4rem; letter-spacing: -.025em; }
 .site-name:hover { text-decoration: none; }
 nav { gap: 2.35rem; font: 500 1rem/1.5 var(--sans); }
-nav a { color: #303b45; padding: .65rem 0; border-bottom: 2px solid transparent; }
-nav a:hover, nav a[aria-current="page"] {
+nav > a, .cv-menu summary { color: #303b45; padding: .65rem 0; border-bottom: 2px solid transparent; }
+nav > a:hover, nav > a[aria-current="page"] {
   text-decoration: none;
   color: var(--navy);
   border-color: var(--navy);
+}
+.cv-menu { position: relative; }
+.cv-menu summary {
+  display: flex;
+  align-items: center;
+  padding-right: .85em;
+  list-style: none;
+  cursor: pointer;
+}
+.cv-menu summary::-webkit-details-marker { display: none; }
+.cv-menu summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: .38em;
+  height: .38em;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.cv-menu[open] summary { color: var(--navy); }
+.cv-menu[open] summary::after { transform: translateY(.1em) rotate(225deg); }
+.cv-options {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.75rem;
+  padding: .1875rem;
+  font-size: .875rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: white;
+  box-shadow: 0 4px 14px rgb(22 59 97 / 10%);
+}
+.cv-options a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  color: var(--navy);
+  border-radius: .2rem;
+  font-weight: 400;
+}
+.cv-options a:hover, .cv-options a:focus-visible {
+  text-decoration: none;
+  background: #eff4f9;
+  outline-offset: -2px;
 }
 #home main {
   flex: 1;
@@ -96,15 +145,10 @@ h1, h2 { font-weight: normal; color: var(--navy); }
 .bio p a, article p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: #abc1d2; }
 .bio p a:hover, article p a:hover { text-decoration-color: currentColor; }
 .contact {
+  display: inline-flex;
+  align-items: center;
   margin-top: 1.6rem;
-  flex-wrap: wrap;
-  gap: .9rem 1.65rem;
-  color: var(--link);
   font: 400 1.1rem/1.55 var(--serif);
-}
-.cv a[lang="zh-Hans"] {
-  font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
-  font-size: 1rem;
 }
 .contact svg {
   width: 1.125rem;
@@ -158,7 +202,6 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
 @media (max-width: 68rem) {
   .profile { gap: 5%; }
   .bio { font-size: 1.1rem; }
-  .contact { column-gap: 1.35rem; }
   .group { grid-template-columns: 12rem minmax(0, 1fr); }
 }
 @media (max-width: 55rem) {
@@ -172,13 +215,14 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
   .wrap { width: min(90%, 39rem); }
   .bar { min-height: 4rem; }
   nav { gap: clamp(.75rem, 4vw, 1.4rem); font-size: .96rem; }
+  .cv-menu { margin-left: .95rem; }
+  .cv-options { width: 4rem; font-size: .84375rem; }
   .site-name { font-size: 1.1rem; }
   .profile { display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem 0 2.5rem; }
   .portrait { align-self: center; width: min(48%, 11.75rem); aspect-ratio: 4 / 5; }
   .profile h1 { font-size: clamp(1.1875rem, 5.714vw, 1.5rem); justify-content: center; margin-bottom: 1.35rem; }
   .bio { font-size: 1.075rem; line-height: 1.55; }
-  .contact { gap: .55rem 1.35rem; margin-top: 1.35rem; font-size: 1.05rem; }
-  .contact > * { min-height: 1.85rem; }
+  .contact { margin-top: 1.35rem; font-size: 1.05rem; min-height: 1.85rem; }
   #research-title { font-size: 2rem; gap: 1.1rem; }
   h2 { font-size: 1.35rem; }
   article h3 { font-size: 1.15rem; }
@@ -190,6 +234,10 @@ footer { font: .92rem/1.6 var(--sans); color: #526373; text-align: center; paddi
   .bar { gap: .4rem; }
   .site-name { font-size: 1rem; }
   nav { gap: .75rem; font-size: .9rem; }
+  .cv-options { left: calc(50% - .25rem); }
+}
+@media (any-pointer: coarse) {
+  .cv-options a { min-height: 2.5rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
